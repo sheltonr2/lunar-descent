@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- stars -->
+    <path android:fillColor="#FFFFFF" android:pathData="M30,30h2v2h-2z M76,34h2v2h-2z M38,22h1.5v1.5h-1.5z M70,24h1.5v1.5h-1.5z" />
+    <!-- landing pad -->
+    <path android:strokeColor="#55FFFF" android:strokeWidth="2.5" android:pathData="M26,78.5 L82,78.5" />
+    <!-- descent stage -->
+    <path android:strokeColor="#55FFFF" android:strokeWidth="2" android:strokeLineJoin="miter"
+        android:pathData="M41.2,52.8 L66.8,52.8 L66.8,62.4 L41.2,62.4 Z" />
+    <!-- cabin, nozzle, legs, feet, antenna -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineJoin="miter"
+        android:pathData="M44.4,52.8 L44.4,43.2 L50.8,36.8 L57.2,36.8 L63.6,43.2 L63.6,52.8
+                          M50.8,62.4 L57.2,62.4 L60.4,68.8 L47.6,68.8 Z
+                          M44.4,62.4 L34.8,75.2 M63.6,62.4 L73.2,75.2
+                          M31.6,75.2 L38,75.2 M70,75.2 L76.4,75.2
+                          M54,36.8 L54,30.4" />
+    <!-- flame -->
+    <path android:strokeColor="#FF55FF" android:strokeWidth="2" android:pathData="M49.5,70.5 L54,77 L58.5,70.5" />
+</vector>
