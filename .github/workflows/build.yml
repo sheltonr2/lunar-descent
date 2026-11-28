@@ -14,9 +14,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -46,9 +46,21 @@ jobs:
           name: LunarDescent-apk
           path: LunarDescent.apk
 
+      - name: Read app version
+        id: ver
+        run: echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+
+      # Every push to main publishes (or refreshes) the release for the
+      # current versionName. Bump versionName in app/build.gradle.kts to
+      # publish a new release.
       - name: Publish GitHub release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.name }}
+          target_commitish: ${{ github.sha }}
+          name: Lunar Descent ${{ steps.ver.outputs.name }}
           files: LunarDescent.apk
-          generate_release_notes: true
+          body: |
+            Download **LunarDescent.apk** on your phone and tap it to install
+            (allow installing unknown apps if Android asks). Runs fully offline.

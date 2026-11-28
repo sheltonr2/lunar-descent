@@ -17,8 +17,9 @@ keeps running when you fold or unfold the phone.
    *install unknown apps*.
 3. Launch **Lunar Descent** from your app drawer.
 
-Every push to `main` also builds the APK as a downloadable artifact on the
-**Actions** tab.
+Every push to `main` builds the APK on GitHub Actions and publishes it as
+the release for the app's current `versionName` (in `app/build.gradle.kts`).
+To publish a new release, bump `versionName` (and `versionCode`).
 
 ## How to play
 
